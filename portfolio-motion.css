@@ -43,3 +43,16 @@ main section h2{transition:letter-spacing .5s ease,transform .5s ease}
  .home-photo-stack .home-photo-frame img{width:100%;height:100%;object-fit:cover}
 }
 .brand-note.brand-note:after{content:'';width:100px;height:100px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%235f8eb2' stroke-width='5'%3E%3Cpath d='M50 3v94M3 50h94M17 17l66 66M83 17 17 83'/%3E%3C/g%3E%3C/svg%3E")}
+/* Phone layout: match the desktop collage and avoid emoji glyphs. */
+.contact.contact::after,.art.art::after,.brand-note.brand-note::after{content:''!important;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%235f8eb2' stroke-width='5'%3E%3Cpath d='M50 3v94M3 50h94M17 17l66 66M83 17 17 83'/%3E%3C/g%3E%3C/svg%3E")!important}
+@media(max-width:550px){
+ .home-projects .home-feature{display:grid!important;grid-template-columns:1.15fr 1fr!important;grid-template-rows:minmax(0,1fr)!important;aspect-ratio:1.25!important;min-height:0!important;overflow:hidden}
+ .home-feature .home-project-image{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important;display:block!important;overflow:hidden}
+ .home-feature .home-project-image img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center top!important;transform:none}
+ .home-feature .home-photo-stack{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;min-height:0!important;height:100%!important;gap:0!important;padding:0!important}
+ .home-feature .home-photo-frame,.home-feature .home-photo-frame:nth-child(2){min-height:0!important;height:100%!important;aspect-ratio:auto!important;overflow:hidden}
+ .home-feature .home-photo-frame img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;transform:none}
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+ .home-other:active,.card:active,.strategy-item:active,.comparison:active,.results-grid>article:active,.design-gallery article:active,.menu-crop:active{transform:scale(1.015)}
+}
